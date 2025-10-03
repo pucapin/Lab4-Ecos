@@ -46,8 +46,39 @@ const getProductsByCategoryPriceDB = async (price, category) => {
   return products
 }
 
+const getTenProductsDB = async () => {
+  const { data: products, error } = await supabaseCli
+    .from('products')
+    .select('*')
+    .range(0, 9) // Get 10 products
+
+  if (error) {
+    console.error("Error en getTenProducts:", error.message)
+    return null
+  }
+
+  console.log("Productos:", products)
+  return products
+}
+
+const getUserProductsDB = async (userID) => {
+  const { data: products, error } = await supabaseCli
+    .from('products')
+    .select('*')
+    .eq('user_id', userID)
+  if (error) {
+    console.error("Error en getUserProducts:", error.message)
+    return null
+  }
+
+  console.log("Productos del Usuario:", products)
+  return products
+}
+
 module.exports = {
   getAllProducts,
   getProductsLessThanDB,
-  getProductsByCategoryPriceDB
+  getProductsByCategoryPriceDB,
+  getTenProductsDB,
+  getUserProductsDB
 };

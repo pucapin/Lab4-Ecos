@@ -15,7 +15,6 @@ const getDescendingOrdersDB = async () => {
   return orders
 }
 
-//  .like('name', '%Lu%')
 
 module.exports = {
   getDescendingOrdersDB

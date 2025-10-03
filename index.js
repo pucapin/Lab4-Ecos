@@ -5,6 +5,7 @@ const { createServer } = require("http");
 const productsRouter = require("./server/routes/products.router");
 const usersRouter = require("./server/routes/users.router");
 const ordersRouter = require("./server/routes/orders.router");
+const postsRouter = require("./server/routes/posts.router");
 
 const PORT = 5050;
 
@@ -19,6 +20,7 @@ app.use("/app", express.static(path.join(__dirname, "app")));
 app.use("/products", productsRouter);
 app.use("/users", usersRouter);
 app.use("/orders", ordersRouter);
+app.use("/posts", postsRouter);
 
 
 
